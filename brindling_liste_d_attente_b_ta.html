@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6D28D9" />
+  <title>BRINDLING — Passe de « je comprends » à « je parle naturellement »</title>
+  <meta name="description" content="Entraîne-toi en un seul bloc quotidien de 5 à 25 minutes avec du shadowing et un pitch de 60 secondes. Rejoins la liste d'attente bêta de BRINDLING." />
+
+  <!-- Open Graph / Partage Instagram -->
+  <meta property="og:title" content="BRINDLING — Débloque ton anglais à l'oral" />
+  <meta property="og:description" content="Fini de traduire dans ta tête. Shadowing guidé et pitch de 60 secondes en 5 à 25 min par jour. Accès bêta gratuit." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tally.so Popup Embed Script -->
+  <script async src="https://tally.so/widgets/embed.js"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FCFAFF',
+            lilac: '#F3EEFF',
+            lilacBorder: '#E6DCFA',
+            royal: {
+              DEFAULT: '#6D28D9',
+              vivid: '#7C3AED',
+              glow: '#A855F7',
+              soft: '#EDE9FE',
+              deep: '#4C1D95',
+            },
+            plum: '#1A1030',
+            ink: '#1A1030',
+            muted: '#5B4B7A',
+          },
+          boxShadow: {
+            'card-soft': '0 10px 30px -12px rgba(76, 29, 149, 0.10), 0 2px 8px -2px rgba(26, 16, 48, 0.04)',
+            'card-float': '0 24px 48px -18px rgba(109, 40, 217, 0.22), 0 4px 14px -4px rgba(26, 16, 48, 0.06)',
+            'btn-royal': '0 10px 24px -8px rgba(109, 40, 217, 0.48)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================
+       Base Editorial Styles & Tactile Tokens
+       ============================================ */
+    :root {
+      color-scheme: light;
+      --bg-canvas: #FCFAFF;
+      --bg-lilac: #F3EEFF;
+      --border-lilac: #E6DCFA;
+      --ink: #1A1030;
+      --muted: #5B4B7A;
+      --royal: #6D28D9;
+      --royal-vivid: #7C3AED;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(640px circle at 10% 0%, rgba(237, 233, 254, 0.85), transparent 60%),
+        radial-gradient(560px circle at 92% 8%, rgba(243, 232, 255, 0.9), transparent 55%);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.028em;
+    }
+
+    /* Royal purple gradient emphasis in Hero H1 */
+    .hero-gradient-text {
+      background: linear-gradient(120deg, #6D28D9 0%, #7C3AED 52%, #A855F7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Sticky translucent header */
+    .site-header {
+      background: rgba(252, 250, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #E6DCFA;
+    }
+
+    /* Primary Royal Purple CTA Button */
+    .btn-royal {
+      background: #6D28D9;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(109, 40, 217, 0.48);
+      transition: background-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn-royal:hover {
+      background: #7C3AED;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(124, 58, 237, 0.54);
+    }
+    .btn-royal:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* Animated waveform bars */
+    .wave-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: currentColor;
+      transition: height 0.2s ease;
+    }
+    @keyframes waveBounce {
+      0%, 100% { transform: scaleY(0.38); }
+      50% { transform: scaleY(1); }
+    }
+    .is-playing .wave-bar {
+      animation: waveBounce 0.85s ease-in-out infinite;
+    }
+    .is-playing .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .is-playing .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .is-playing .wave-bar:nth-child(4) { animation-delay: 0.08s; }
+    .is-playing .wave-bar:nth-child(5) { animation-delay: 0.30s; }
+    .is-playing .wave-bar:nth-child(6) { animation-delay: 0.18s; }
+    .is-playing .wave-bar:nth-child(7) { animation-delay: 0.26s; }
+    .is-playing .wave-bar:nth-child(8) { animation-delay: 0.10s; }
+
+    /* Karaoke words inside Bento 1 */
+    .k-word {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 0 -1px;
+      border-radius: 7px;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+    .k-word.is-active {
+      background: rgba(255, 255, 255, 0.96);
+      color: #4C1D95;
+      transform: translateY(-1px);
+    }
+    .k-word.is-done {
+      color: #DDD6FE;
+    }
+
+    /* Pitch AI clickable highlight pills */
+    .pitch-fix {
+      cursor: pointer;
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      border-bottom: 2px solid transparent;
+    }
+    .pitch-fix--amber {
+      background: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+      border-bottom-color: #F59E0B;
+    }
+    .pitch-fix--coral {
+      background: rgba(244, 63, 94, 0.20);
+      color: #FDA4AF;
+      border-bottom-color: #F43F5E;
+    }
+    .pitch-fix.is-selected {
+      transform: scale(1.03);
+      outline: 2px solid rgba(196, 181, 253, 0.85);
+      outline-offset: 1px;
+    }
+
+    /* Segmented bar smooth transition */
+    .seg-bar {
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Duration pill active state */
+    .dur-pill {
+      transition: all 0.18s ease;
+    }
+    .dur-pill.is-active {
+      background: #6D28D9;
+      color: #FFFFFF;
+      border-color: #6D28D9;
+      box-shadow: 0 6px 14px -4px rgba(109, 40, 217, 0.42);
+    }
+
+    /* Flashcard tab active state */
+    .reflex-tab {
+      transition: all 0.18s ease;
+    }
+    .reflex-tab.is-active {
+      background: #6D28D9;
+      color: #FFFFFF;
+      border-color: #6D28D9;
+    }
+
+    /* FAQ smooth accordion */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-row[data-open="true"] .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 0.24s ease;
+    }
+    .faq-row[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-royal-soft selection:text-royal-deep">
+
+  <!-- ============================================
+       NAVIGATION (Sticky, translucide, épurée)
+       ============================================ -->
+  <header class="site-header fixed top-0 left-0 right-0 z-50 h-16">
+    <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+      <!-- Logo Alba + BRINDLING -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded-xl pr-1" aria-label="BRINDLING accueil">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#9333EA] flex items-center justify-center shadow-sm shrink-0 transition-transform group-hover:scale-105">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12.2 3.2C8.3 3.2 5.4 6.2 5.4 10.1c0 3.3 2 5.8 4.4 7.1l-.9 3.1c-.1.4.3.7.6.5l3.2-2c3.8-.3 6.8-3.4 6.8-7.4 0-4.6-3.1-8.2-7.3-8.2Z" fill="#FFFFFF" fill-opacity="0.96"/>
+            <circle cx="14.5" cy="9.4" r="1.25" fill="#6D28D9"/>
+            <path d="M18.6 9.8l2.2 1.1-2.2 1.1V9.8Z" fill="#E9D5FF"/>
+            <path d="M8.6 11.4c1.3 0 2.5.7 3.2 1.8" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="font-display text-[17px] font-extrabold tracking-tight text-ink">BRINDLING</span>
+      </a>
+
+      <!-- Anchor links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-[14px] font-medium text-muted" aria-label="Navigation principale">
+        <a href="#comment-ca-marche" class="hover:text-royal transition-colors">Comment ça marche</a>
+        <a href="#beta" class="hover:text-royal transition-colors">Accès bêta</a>
+        <a href="#faq" class="hover:text-royal transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Header CTA -> Tally Popup -->
+      <a
+        href="https://tally.so/r/laL4kk"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-open-waitlist
+        class="btn-royal rounded-full px-4 sm:px-5 py-2 text-[13.5px] font-semibold whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-royal"
+      >
+        Rejoindre la bêta
+      </a>
+    </div>
+  </header>
+
+  <main class="pt-16">
+
+    <!-- ============================================
+         1. HERO LUMINEUX (Above the fold sur mobile)
+         ============================================ -->
+    <section class="relative px-4 sm:px-6 pt-9 pb-14 sm:pt-16 sm:pb-20">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Eyebrow pill -->
+        <div class="inline-flex items-center gap-2 rounded-full bg-royal-soft border border-lilacBorder px-3.5 py-1.5 text-[11.5px] sm:text-[12px] font-bold uppercase tracking-wider text-royal mb-5">
+          <span class="w-2 h-2 rounded-full bg-royal-vivid"></span>
+          Accès bêta • Liste d’attente
+        </div>
+
+        <!-- Editorial H1 -->
+        <h1 class="font-display font-extrabold text-[33px] leading-[1.13] sm:text-[48px] sm:leading-[1.09] lg:text-[54px] text-ink mb-5 max-w-3xl mx-auto">
+          Passe enfin de « je comprends » à
+          <span class="hero-gradient-text">« je parle naturellement »</span>
+          en anglais.
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-[16px] sm:text-[18.5px] leading-[1.6] text-muted max-w-2xl mx-auto mb-8">
+          Fini de traduire dans ta tête. Entraîne-toi en un seul bloc quotidien de <strong class="font-semibold text-ink">5 à 25 minutes</strong> avec du shadowing et un pitch de 60 secondes.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-md sm:max-w-none mx-auto">
+          <a
+            href="https://tally.so/r/laL4kk"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-open-waitlist
+            class="btn-royal rounded-full px-7 py-3.5 text-[15px] font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-royal"
+          >
+            Rejoindre la bêta gratuitement →
+          </a>
+          <a
+            href="#comment-ca-marche"
+            class="rounded-full bg-white border border-lilacBorder hover:border-royal/40 hover:bg-lilac text-ink px-6 py-3.5 text-[15px] font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-royal"
+          >
+            Voir la démo ↓
+          </a>
+        </div>
+
+        <!-- Micro-reassurance -->
+        <p class="mt-4 text-[12.5px] font-medium text-muted">
+          100 % gratuit • Prénom et e-mail seulement • Zéro spam
+        </p>
+
+        <!-- Compact sleek preview strip (Alba greeting + mini waveform) -->
+        <div class="mt-10 sm:mt-12 max-w-[440px] mx-auto rounded-[24px] bg-white border border-lilacBorder p-4 sm:p-5 shadow-card-float text-left flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-11 h-11 rounded-2xl bg-royal-soft flex items-center justify-center shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12.2 3.2C8.3 3.2 5.4 6.2 5.4 10.1c0 3.3 2 5.8 4.4 7.1l-.9 3.1c-.1.4.3.7.6.5l3.2-2c3.8-.3 6.8-3.4 6.8-7.4 0-4.6-3.1-8.2-7.3-8.2Z" fill="#6D28D9"/>
+                <circle cx="14.5" cy="9.4" r="1.3" fill="#FFFFFF"/>
+                <path d="M18.6 9.8l2.2 1.1-2.2 1.1V9.8Z" fill="#A855F7"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-royal">Alba • Session du jour</p>
+              <p class="font-display text-[14.5px] font-bold text-ink truncate">10 min shadowing · Pitch 60 s</p>
+            </div>
+          </div>
+
+          <!-- Mini decorative waveform -->
+          <div class="flex items-center gap-1 h-7 text-royal shrink-0 pr-1" aria-hidden="true">
+            <span class="wave-bar h-2.5 opacity-60"></span>
+            <span class="wave-bar h-5"></span>
+            <span class="wave-bar h-7"></span>
+            <span class="wave-bar h-4 opacity-80"></span>
+            <span class="wave-bar h-6"></span>
+            <span class="wave-bar h-3 opacity-60"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         2. INTERACTIVE 4-CARD BENTO GRID
+         ============================================ -->
+    <section id="comment-ca-marche" class="px-4 sm:px-6 py-12 sm:py-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-9">
+          <p class="text-[12px] font-bold uppercase tracking-[0.14em] text-royal mb-2.5">Comment ça marche</p>
+          <h2 class="font-display font-extrabold text-[27px] sm:text-[38px] leading-[1.14] text-ink">
+            Teste les 2 réflexes clés de BRINDLING.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- BENTO 1 (Violet vibrant): Shadowing karaoké -->
+          <article class="lg:col-span-7 rounded-[28px] bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] text-white p-6 sm:p-8 shadow-card-float flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/20 px-3 py-1 text-[11.5px] font-semibold text-purple-100">
+                  Exemple interactif
+                </span>
+                <!-- Speed Toggle 0.85x / 1x -->
+                <div class="inline-flex items-center rounded-full bg-black/20 p-1 border border-white/15" role="group" aria-label="Vitesse de lecture">
+                  <button type="button" data-speed="0.85" class="speed-btn rounded-full px-2.5 py-1 text-[12px] font-semibold text-purple-100 hover:text-white transition">0.85×</button>
+                  <button type="button" data-speed="1" class="speed-btn rounded-full px-2.5 py-1 text-[12px] font-semibold bg-white text-[#4C1D95] shadow-sm transition">1×</button>
+                </div>
+              </div>
+
+              <h3 class="font-display font-bold text-[23px] sm:text-[27px] leading-tight mb-2">
+                Shadowing karaoké
+              </h3>
+              <p class="text-[14.5px] text-purple-100/90 max-w-lg mb-5">
+                Écoute le rythme natif et répète à voix haute juste après. Choisis une phrase pour tester :
+              </p>
+
+              <!-- Sample Selector (2 phrases naturelles B1/B2) -->
+              <div class="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Exemples de phrases">
+                <button type="button" data-phrase="0" class="phrase-btn rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold bg-white text-[#4C1D95] transition">Phrase 1</button>
+                <button type="button" data-phrase="1" class="phrase-btn rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold bg-white/15 text-white hover:bg-white/25 transition">Phrase 2</button>
+              </div>
+
+              <!-- Karaoke Box -->
+              <div class="rounded-2xl bg-black/20 border border-white/15 p-5 mb-5">
+                <!-- Animated Waveform -->
+                <div id="shadow-waveform" class="flex items-center gap-1 h-6 text-purple-200 mb-3" aria-hidden="true">
+                  <span class="wave-bar h-3"></span>
+                  <span class="wave-bar h-5"></span>
+                  <span class="wave-bar h-6"></span>
+                  <span class="wave-bar h-4"></span>
+                  <span class="wave-bar h-6"></span>
+                  <span class="wave-bar h-3"></span>
+                  <span class="wave-bar h-5"></span>
+                  <span class="wave-bar h-3"></span>
+                </div>
+
+                <p id="shadow-karaoke" class="font-display text-[20px] sm:text-[24px] font-bold leading-[1.42] text-white mb-3">
+                  <!-- Words injected by JS -->
+                </p>
+
+                <!-- French Meaning Toggle -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    id="toggle-meaning-btn"
+                    type="button"
+                    class="text-[12px] font-semibold text-purple-200 hover:text-white underline underline-offset-4 transition"
+                    aria-expanded="false"
+                  >
+                    Afficher la traduction
+                  </button>
+                </div>
+                <p id="shadow-translation" class="hidden mt-2 text-[13.5px] text-purple-100/95">
+                  <!-- Translation injected by JS -->
+                </p>
+
+                <!-- Progress bar -->
+                <div class="mt-4 h-1.5 w-full rounded-full bg-white/20 overflow-hidden">
+                  <div id="shadow-progress" class="h-full w-0 bg-white rounded-full transition-all duration-150"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button
+                id="btn-shadow-play"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#4C1D95] hover:bg-purple-50 active:scale-[0.98] px-5 py-3 text-[14px] font-bold shadow-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <svg id="shadow-play-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.8v10.4L13 8 4 2.8z"/>
+                </svg>
+                <span id="shadow-play-label">Écouter &amp; répéter</span>
+              </button>
+              <span class="text-[12px] text-purple-200/85">Voix navigateur (ou karaoké visuel)</span>
+            </div>
+          </article>
+
+          <!-- BENTO 2 (Prune profond): Pitch 60 s & feedback IA -->
+          <article class="lg:col-span-5 rounded-[28px] bg-plum text-[#F5F2FF] p-6 sm:p-7 shadow-card-float flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11.5px] font-semibold text-[#C4B5FD]">
+                  Aperçu simulé
+                </span>
+                <!-- Circular timer badge 0:60 -->
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-full border-2 border-[#A855F7] bg-white/5 font-display text-[11.5px] font-bold text-white" aria-label="Durée 60 secondes">
+                  0:60
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-[22px] sm:text-[24px] leading-tight mb-2">
+                Pitch 60 s &amp; feedback IA
+              </h3>
+              <p class="text-[14px] text-[#C4B5FD]/90 mb-5">
+                Clique sur un mot surligné ci-dessous pour voir la version naturelle proposée :
+              </p>
+
+              <!-- Interactive Pitch Transcript -->
+              <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-4 mb-4">
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-[#C4B5FD] mb-2">Extrait de transcription</p>
+                <p class="text-[14.5px] leading-[1.78] text-[#F5F2FF]">
+                  « Yes, <button type="button" class="pitch-fix pitch-fix--amber is-selected" data-fix="agree">I am agreeing</button> with you. I’ve lived here <button type="button" class="pitch-fix pitch-fix--coral" data-fix="since">since two years</button>, and after work I’m always <button type="button" class="pitch-fix pitch-fix--amber" data-fix="tired">very tired</button>. »
+                </p>
+              </div>
+
+              <!-- Dynamic Feedback Panel -->
+              <div class="rounded-2xl bg-white/[0.08] border border-emerald-400/30 p-4 text-[13px] space-y-2.5">
+                <div class="grid grid-cols-2 gap-2 text-[12.5px]">
+                  <div class="rounded-xl bg-black/25 p-2.5">
+                    <p class="text-[10.5px] uppercase tracking-wide text-[#C4B5FD] mb-0.5">Ce que tu as dit</p>
+                    <p id="fix-original" class="font-semibold text-[#FCD34D] line-through">I am agreeing</p>
+                  </div>
+                  <div class="rounded-xl bg-emerald-500/15 border border-emerald-400/20 p-2.5">
+                    <p class="text-[10.5px] uppercase tracking-wide text-emerald-200 mb-0.5">Version naturelle</p>
+                    <p id="fix-natural" class="font-bold text-[#6EE7B7]">I agree</p>
+                  </div>
+                </div>
+                <p id="fix-note" class="text-[13px] leading-relaxed text-[#EAE4FC]">
+                  En anglais, « agree » est un verbe d’état : on ne le met pas en forme continue (-ing).
+                </p>
+                <p id="fix-tip" class="text-[12px] text-[#C4B5FD] pt-1 border-t border-white/10">
+                  Astuce : « Totally agree! » ou « I couldn’t agree more. »
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- BENTO 3 (Lilas clair): Ton bloc quotidien 5 à 25 min -->
+          <article class="lg:col-span-5 rounded-[28px] bg-lilac border border-lilacBorder p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-[21px] sm:text-[23px] text-ink mb-2">
+                Ton bloc quotidien, 5 à 25 min
+              </h3>
+              <p class="text-[14px] text-muted mb-5">
+                Un seul bloc continu quand tu veux dans la journée. Pas de micro-notifications éparpillées.
+              </p>
+
+              <!-- Tactile duration selector -->
+              <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Durée du bloc quotidien">
+                <button type="button" data-dur="5" class="dur-pill rounded-full bg-white border border-lilacBorder px-3.5 py-2 text-[13px] font-semibold text-ink">5 min</button>
+                <button type="button" data-dur="10" class="dur-pill rounded-full bg-white border border-lilacBorder px-3.5 py-2 text-[13px] font-semibold text-ink">10 min</button>
+                <button type="button" data-dur="15" class="dur-pill is-active rounded-full bg-white border border-lilacBorder px-3.5 py-2 text-[13px] font-semibold text-ink">15 min</button>
+                <button type="button" data-dur="20" class="dur-pill rounded-full bg-white border border-lilacBorder px-3.5 py-2 text-[13px] font-semibold text-ink">20 min</button>
+                <button type="button" data-dur="25" class="dur-pill rounded-full bg-white border border-lilacBorder px-3.5 py-2 text-[13px] font-semibold text-ink">25 min</button>
+              </div>
+
+              <!-- Animated two-part progress bar -->
+              <div class="w-full h-4 rounded-full bg-white p-0.5 border border-lilacBorder flex overflow-hidden mb-3">
+                <div id="seg-shadow" class="seg-bar h-full rounded-l-full bg-[#6D28D9]" style="width: 60%;"></div>
+                <div id="seg-pitch" class="seg-bar h-full rounded-r-full bg-[#A855F7]" style="width: 40%;"></div>
+              </div>
+
+              <div class="space-y-2 text-[13px] font-semibold">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-royal-deep">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#6D28D9]"></span>
+                    <span>Shadowing guidé</span>
+                  </span>
+                  <span id="label-shadow" class="text-ink">9 min</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-2 text-muted">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#A855F7]"></span>
+                    <span>Pitch 60 s + rapide révision</span>
+                  </span>
+                  <span id="label-pitch" class="text-ink">6 min</span>
+                </div>
+              </div>
+            </div>
+
+            <p id="dur-summary" class="text-[12.5px] text-muted pt-4 mt-5 border-t border-lilacBorder">
+              Rythme équilibré : idéal pour délier la langue et ancrer les liaisons.
+            </p>
+          </article>
+
+          <!-- BENTO 4 (Blanc + bordure): Réflexes naturels en 3 colonnes -->
+          <article class="lg:col-span-7 rounded-[28px] bg-white border border-lilacBorder p-6 sm:p-7 shadow-card-soft flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h3 class="font-display font-bold text-[21px] sm:text-[23px] text-ink">
+                  Réflexes naturels en 3 colonnes
+                </h3>
+                <!-- Category tabs -->
+                <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Catégories d'expressions">
+                  <button type="button" data-tab="traduction" class="reflex-tab is-active rounded-full border border-lilacBorder px-3 py-1 text-[12px] font-semibold">Traduction</button>
+                  <button type="button" data-tab="travail" class="reflex-tab rounded-full bg-lilac border border-lilacBorder text-muted px-3 py-1 text-[12px] font-semibold">Au travail</button>
+                  <button type="button" data-tab="quotidien" class="reflex-tab rounded-full bg-lilac border border-lilacBorder text-muted px-3 py-1 text-[12px] font-semibold">Au quotidien</button>
+                </div>
+              </div>
+
+              <p class="text-[14px] text-muted mb-5">
+                Remplace les traductions mot à mot par des tournures vraiment utilisées à l’oral.
+              </p>
+
+              <!-- 3-Column Table -->
+              <div class="overflow-x-auto -mx-1 px-1">
+                <div class="min-w-[300px] space-y-2.5">
+                  <div class="grid grid-cols-3 gap-2 text-center text-[10.5px] sm:text-[11px] font-extrabold uppercase tracking-wider">
+                    <div class="rounded-xl bg-rose-50 text-rose-700 py-2 px-1 border border-rose-200/70">Ce que tu dis</div>
+                    <div class="rounded-xl bg-royal-soft text-royal py-2 px-1 border border-lilacBorder">Plus naturel</div>
+                    <div class="rounded-xl bg-emerald-50 text-emerald-700 py-2 px-1 border border-emerald-200/70">Encore mieux</div>
+                  </div>
+                  <div id="reflex-rows" class="space-y-2.5">
+                    <!-- Rows injected by JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         3. AVANT / AVEC BRINDLING
+         ============================================ -->
+    <section class="px-4 sm:px-6 py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Avant -->
+          <div class="rounded-[26px] bg-[#FAF5F7] border border-[#F0DDE4] p-6 sm:p-7">
+            <p class="text-[12px] font-bold uppercase tracking-wider text-rose-700 mb-2">Avant</p>
+            <h3 class="font-display font-bold text-[22px] text-ink mb-5">La routine scolaire qui bloque</h3>
+            <ul class="space-y-3.5 text-[14.5px] text-[#4E3E4C]">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 mt-0.5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-[11px] font-bold shrink-0">✕</span>
+                <span>Apprendre des listes de mots isolées, oubliées en deux jours</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 mt-0.5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-[11px] font-bold shrink-0">✕</span>
+                <span>Avoir peur de faire des fautes et rester silencieux</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 mt-0.5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-[11px] font-bold shrink-0">✕</span>
+                <span>Comprendre à l’écrit mais bloquer dès qu’il faut répondre</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Avec BRINDLING -->
+          <div class="rounded-[26px] bg-white border-2 border-royal/25 p-6 sm:p-7 shadow-card-soft">
+            <p class="text-[12px] font-bold uppercase tracking-wider text-royal mb-2">Avec BRINDLING</p>
+            <h3 class="font-display font-bold text-[22px] text-ink mb-5">Des réflexes concrets à l’oral</h3>
+            <ul class="space-y-3.5 text-[14.5px] text-ink">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 mt-0.5 rounded-full bg-royal text-white flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
+                <span>Écouter et imiter de vrais rythmes natifs au quotidien</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 mt-0.5 rounded-full bg-royal text-white flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
+                <span>Oser parler 60 s sans jugement avec un retour clair</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 mt-0.5 rounded-full bg-royal text-white flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
+                <span>Garder un seul bloc continu de 5 à 25 min par jour</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         4. CARTE ACCÈS BÊTA 0 € (#beta)
+         ============================================ -->
+    <section id="beta" class="px-4 sm:px-6 py-12 sm:py-18">
+      <div class="max-w-lg mx-auto">
+        <div class="rounded-[30px] bg-white border border-lilacBorder border-t-4 border-t-royal p-7 sm:p-9 shadow-card-float text-center">
+          <p class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-royal mb-3">
+            Ouverture en avant-première
+          </p>
+
+          <div class="flex items-baseline justify-center gap-2 mb-3">
+            <span class="font-display font-extrabold text-[52px] leading-none text-ink">0 €</span>
+            <span class="text-[16px] font-medium text-muted">/ accès bêta</span>
+          </div>
+
+          <p class="text-[14.5px] leading-relaxed text-muted mb-7">
+            Les membres inscrits sur la liste d’attente accèdent en priorité à l’ouverture de la bêta.
+          </p>
+
+          <ul class="space-y-3 text-left text-[14.5px] text-ink mb-8">
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-royal-soft text-royal flex items-center justify-center text-[11.5px] font-bold shrink-0">✓</span>
+              <span>Sessions de shadowing quotidiennes</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-royal-soft text-royal flex items-center justify-center text-[11.5px] font-bold shrink-0">✓</span>
+              <span>Pitch de 60 s avec retour clair</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-royal-soft text-royal flex items-center justify-center text-[11.5px] font-bold shrink-0">✓</span>
+              <span>Blocs continus de 5 à 25 min</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-royal-soft text-royal flex items-center justify-center text-[11.5px] font-bold shrink-0">✓</span>
+              <span>Sans carte bancaire ni engagement</span>
+            </li>
+          </ul>
+
+          <a
+            href="https://tally.so/r/laL4kk"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-open-waitlist
+            class="btn-royal w-full rounded-full py-3.5 px-6 text-[15px] font-bold inline-flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-royal"
+          >
+            Valider mon accès bêta →
+          </a>
+
+          <p class="mt-3.5 text-[12.5px] text-muted">
+            Inscription en 10 s • Tu ne reçois qu’un e-mail à l’ouverture
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         5. FAQ MINIMALISTE (#faq)
+         ============================================ -->
+    <section id="faq" class="px-4 sm:px-6 py-12 sm:py-18">
+      <div class="max-w-[720px] mx-auto">
+        <div class="mb-8">
+          <p class="text-[12px] font-bold uppercase tracking-[0.14em] text-royal mb-2">FAQ</p>
+          <h2 class="font-display font-extrabold text-[27px] sm:text-[34px] text-ink">
+            Questions fréquentes
+          </h2>
+        </div>
+
+        <div class="border-t border-lilacBorder">
+          <!-- Q1 -->
+          <div class="faq-row border-b border-lilacBorder" data-open="false">
+            <button type="button" class="faq-btn w-full py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:text-royal" aria-expanded="false">
+              <span class="font-display text-[16px] sm:text-[17px] font-bold text-ink">C’est quoi BRINDLING exactement ?</span>
+              <svg class="faq-chevron w-5 h-5 text-royal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-inner pb-5 text-[14.5px] leading-[1.65] text-muted">
+                Une application dédiée à l’anglais oral pour les francophones : au lieu de répéter des listes de vocabulaire, tu enchaînes du shadowing guidé et un pitch de 60 secondes avec des corrections naturelles.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-row border-b border-lilacBorder" data-open="false">
+            <button type="button" class="faq-btn w-full py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:text-royal" aria-expanded="false">
+              <span class="font-display text-[16px] sm:text-[17px] font-bold text-ink">Quel niveau faut-il pour commencer ?</span>
+              <svg class="faq-chevron w-5 h-5 text-royal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-inner pb-5 text-[14.5px] leading-[1.65] text-muted">
+                Idéalement un niveau B1 ou B2 : tu comprends déjà l’essentiel à l’écrit ou dans les séries, mais tu hésites encore dès qu’il faut parler naturellement.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-row border-b border-lilacBorder" data-open="false">
+            <button type="button" class="faq-btn w-full py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:text-royal" aria-expanded="false">
+              <span class="font-display text-[16px] sm:text-[17px] font-bold text-ink">Pourquoi un bloc de 5 à 25 minutes plutôt que 3 rappels par jour ?</span>
+              <svg class="faq-chevron w-5 h-5 text-royal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-inner pb-5 text-[14.5px] leading-[1.65] text-muted">
+                Pour parler anglais avec fluidité, ton cerveau a besoin de rester immergé quelques minutes d’affilée. Un seul créneau continu est beaucoup plus efficace et moins fatigant que des notifications éparpillées.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-row border-b border-lilacBorder" data-open="false">
+            <button type="button" class="faq-btn w-full py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:text-royal" aria-expanded="false">
+              <span class="font-display text-[16px] sm:text-[17px] font-bold text-ink">C’est vraiment gratuit de rejoindre la liste d’attente ?</span>
+              <svg class="faq-chevron w-5 h-5 text-royal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-inner pb-5 text-[14.5px] leading-[1.65] text-muted">
+                Oui, totalement gratuit, sans carte bancaire et sans engagement.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="faq-row border-b border-lilacBorder" data-open="false">
+            <button type="button" class="faq-btn w-full py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:text-royal" aria-expanded="false">
+              <span class="font-display text-[16px] sm:text-[17px] font-bold text-ink">Quand ouvre la bêta ?</span>
+              <svg class="faq-chevron w-5 h-5 text-royal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-inner pb-5 text-[14.5px] leading-[1.65] text-muted">
+                L’ouverture se fait progressivement en avant-première pour les personnes inscrites sur la liste d’attente. Tu seras prévenu(e) directement par e-mail dès que ton accès est prêt.
+              </div>
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="faq-row border-b border-lilacBorder" data-open="false">
+            <button type="button" class="faq-btn w-full py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:text-royal" aria-expanded="false">
+              <span class="font-display text-[16px] sm:text-[17px] font-bold text-ink">Que faites-vous de mon prénom et de mon e-mail ?</span>
+              <svg class="faq-chevron w-5 h-5 text-royal shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-inner pb-5 text-[14.5px] leading-[1.65] text-muted">
+                Ils servent uniquement à réserver ta place et à te contacter pour l’ouverture de la bêta de BRINDLING. Zéro spam, zéro revente de données.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         6. FINAL CTA BAND (Deep plum editorial card)
+         ============================================ -->
+    <section class="px-4 sm:px-6 pt-6 pb-16 sm:pb-20">
+      <div class="max-w-4xl mx-auto">
+        <div class="relative rounded-[32px] bg-plum text-white px-6 py-12 sm:px-12 sm:py-14 text-center overflow-hidden shadow-card-float">
+          <!-- Subtle royal purple radial ambient glow -->
+          <div
+            class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[320px] rounded-full pointer-events-none"
+            style="background: radial-gradient(circle, rgba(124, 58, 237, 0.42) 0%, rgba(109, 40, 217, 0.08) 55%, transparent 75%);"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative z-10 max-w-xl mx-auto">
+            <span class="w-12 h-12 mx-auto mb-5 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12.2 3.2C8.3 3.2 5.4 6.2 5.4 10.1c0 3.3 2 5.8 4.4 7.1l-.9 3.1c-.1.4.3.7.6.5l3.2-2c3.8-.3 6.8-3.4 6.8-7.4 0-4.6-3.1-8.2-7.3-8.2Z" fill="#FFFFFF"/>
+                <circle cx="14.5" cy="9.4" r="1.25" fill="#6D28D9"/>
+                <path d="M18.6 9.8l2.2 1.1-2.2 1.1V9.8Z" fill="#C4B5FD"/>
+              </svg>
+            </span>
+
+            <h2 class="font-display font-extrabold text-[27px] sm:text-[36px] leading-tight mb-3">
+              Prêt(e) à débloquer ton anglais à l’oral ?
+            </h2>
+            <p class="text-[15px] sm:text-[16px] text-purple-100/85 mb-8">
+              Prénom + e-mail en 10 secondes • 100 % gratuit • Zéro spam
+            </p>
+
+            <a
+              href="https://tally.so/r/laL4kk"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-open-waitlist
+              class="inline-flex items-center justify-center rounded-full bg-white text-plum hover:bg-lilac active:scale-[0.98] px-7 py-3.5 text-[15px] font-bold shadow-lg transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              Rejoindre la liste d’attente →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER MINIMAL
+       ============================================ -->
+  <footer class="border-t border-lilacBorder bg-canvas py-8 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-muted">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-[#6D28D9] to-[#9333EA] flex items-center justify-center">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12.2 3.2C8.3 3.2 5.4 6.2 5.4 10.1c0 3.3 2 5.8 4.4 7.1l-.9 3.1c-.1.4.3.7.6.5l3.2-2c3.8-.3 6.8-3.4 6.8-7.4 0-4.6-3.1-8.2-7.3-8.2Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold text-ink">BRINDLING</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="https://www.instagram.com/brindling.en/" target="_blank" rel="noopener noreferrer" class="hover:text-royal transition">@brindling.en</a>
+        <span>·</span>
+        <a href="https://tally.so/r/laL4kk" target="_blank" rel="noopener noreferrer" class="hover:text-royal transition">Formulaire direct</a>
+        <span>·</span>
+        <span>© 2026 BRINDLING</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       JAVASCRIPT : Tally Popup, Demos & FAQ
+       ============================================ -->
+  <script>
+    const WAITLIST_CONFIG = {
+      provider: 'tally',
+      tallyFormId: 'laL4kk',
+      tallyUrl: 'https://tally.so/r/laL4kk',
+      popupWidth: 460,
+      overlay: true
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------
+         1. Unified Tally.so Popup Handler
+         ---------------------------------------- */
+      const waitlistTriggers = document.querySelectorAll('[data-open-waitlist]');
+      waitlistTriggers.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (window.Tally && typeof window.Tally.openPopup === 'function') {
+            e.preventDefault();
+            window.Tally.openPopup(WAITLIST_CONFIG.tallyFormId, {
+              layout: 'modal',
+              width: WAITLIST_CONFIG.popupWidth,
+              overlay: WAITLIST_CONFIG.overlay
+            });
+          }
+          // Otherwise, allow the native <a href="https://tally.so/r/laL4kk" target="_blank"> fallback
+        });
+      });
+
+      /* ----------------------------------------
+         2. Bento 1 — Shadowing Karaoké
+         ---------------------------------------- */
+      const phrases = [
+        {
+          text: 'I actually ended up skipping it because I was wiped out.',
+          fr: 'Au final j’ai zappé ça parce que j’étais complètement lessivé(e).'
+        },
+        {
+          text: "It's totally fine, take your time and let me know.",
+          fr: 'Pas de souci du tout, prends ton temps et tiens-moi au courant.'
+        }
+      ];
+
+      let activePhraseIdx = 0;
+      let playbackRate = 1;
+      let isPlaying = false;
+      let wordTimer = null;
+
+      const karaokeEl = document.getElementById('shadow-karaoke');
+      const waveformEl = document.getElementById('shadow-waveform');
+      const translationEl = document.getElementById('shadow-translation');
+      const toggleMeaningBtn = document.getElementById('toggle-meaning-btn');
+      const progressEl = document.getElementById('shadow-progress');
+      const playBtn = document.getElementById('btn-shadow-play');
+      const playLabel = document.getElementById('shadow-play-label');
+      const playIcon = document.getElementById('shadow-play-icon');
+      const phraseBtns = document.querySelectorAll('.phrase-btn');
+      const speedBtns = document.querySelectorAll('.speed-btn');
+
+      function renderPhrase(index) {
+        activePhraseIdx = index;
+        const item = phrases[index];
+        const words = item.text.split(' ');
+        karaokeEl.innerHTML = words
+          .map((w, i) => `<span class="k-word" data-i="${i}">${w}</span>`)
+          .join(' ');
+        translationEl.textContent = item.fr;
+        progressEl.style.width = '0%';
+
+        phraseBtns.forEach((btn) => {
+          const isCurrent = Number(btn.dataset.phrase) === index;
+          btn.className = isCurrent
+            ? 'phrase-btn rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold bg-white text-[#4C1D95] transition'
+            : 'phrase-btn rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold bg-white/15 text-white hover:bg-white/25 transition';
+        });
+      }
+
+      function stopShadowing() {
+        isPlaying = false;
+        waveformEl.classList.remove('is-playing');
+        if (wordTimer) {
+          clearInterval(wordTimer);
+          wordTimer = null;
+        }
+        playLabel.textContent = 'Écouter & répéter';
+        playIcon.innerHTML = '<path d="M4 2.8v10.4L13 8 4 2.8z"/>';
+        karaokeEl.querySelectorAll('.k-word').forEach((s) => s.classList.remove('is-active', 'is-done'));
+        progressEl.style.width = '0%';
+
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (err) {
+          // Ignore mobile TTS restriction
+        }
+      }
+
+      function startShadowing() {
+        if (isPlaying) {
+          stopShadowing();
+          return;
+        }
+        isPlaying = true;
+        waveformEl.classList.add('is-playing');
+        playLabel.textContent = 'Arrêter';
+        playIcon.innerHTML = '<rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/>';
+
+        const item = phrases[activePhraseIdx];
+        const spans = Array.from(karaokeEl.querySelectorAll('.k-word'));
+        const stepMs = Math.round(360 / playbackRate);
+        let idx = 0;
+
+        function paintWord(i) {
+          spans.forEach((s, k) => {
+            s.classList.toggle('is-active', k === i);
+            s.classList.toggle('is-done', k < i);
+          });
+          progressEl.style.width = `${Math.round(((i + 1) / spans.length) * 100)}%`;
+        }
+
+        paintWord(0);
+        wordTimer = setInterval(() => {
+          idx += 1;
+          if (idx >= spans.length) {
+            stopShadowing();
+            return;
+          }
+          paintWord(idx);
+        }, stepMs);
+
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(item.text);
+            utter.lang = 'en-US';
+            utter.rate = playbackRate;
+            window.speechSynthesis.speak(utter);
+          }
+        } catch (err) {
+          // Fallback silently to visual karaoke highlight
+        }
+      }
+
+      toggleMeaningBtn.addEventListener('click', () => {
+        const isHidden = translationEl.classList.contains('hidden');
+        translationEl.classList.toggle('hidden', !isHidden);
+        toggleMeaningBtn.textContent = isHidden ? 'Masquer la traduction' : 'Afficher la traduction';
+        toggleMeaningBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      phraseBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopShadowing();
+          renderPhrase(Number(btn.dataset.phrase));
+        });
+      });
+
+      speedBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playbackRate = Number(btn.dataset.speed);
+          speedBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'speed-btn rounded-full px-2.5 py-1 text-[12px] font-semibold bg-white text-[#4C1D95] shadow-sm transition'
+              : 'speed-btn rounded-full px-2.5 py-1 text-[12px] font-semibold text-purple-100 hover:text-white transition';
+          });
+          if (isPlaying) {
+            stopShadowing();
+            startShadowing();
+          }
+        });
+      });
+
+      playBtn.addEventListener('click', startShadowing);
+      renderPhrase(0);
+
+      /* ----------------------------------------
+         3. Bento 2 — Pitch 60 s Feedback IA
+         ---------------------------------------- */
+      const pitchFixes = {
+        agree: {
+          original: 'I am agreeing',
+          natural: 'I agree',
+          note: 'En anglais, « agree » est un verbe d’état : on ne le met pas en forme continue (-ing).',
+          tip: 'Astuce : « Totally agree! » ou « I couldn’t agree more. »'
+        },
+        since: {
+          original: 'since two years',
+          natural: 'for two years',
+          note: 'Utilise « for » pour une durée (two years) et réserve « since » à un point de départ précis (2024).',
+          tip: 'Astuce : « I’ve been living here for two years. »'
+        },
+        tired: {
+          original: 'very tired',
+          natural: 'exhausted / wiped out',
+          note: 'Les natifs évitent de répéter « very ». Un adjectif fort donne tout de suite plus de relief.',
+          tip: 'Astuce : « I’m totally beat after work. »'
+        }
+      };
+
+      const fixBtns = document.querySelectorAll('.pitch-fix');
+      const fixOrigEl = document.getElementById('fix-original');
+      const fixNatEl = document.getElementById('fix-natural');
+      const fixNoteEl = document.getElementById('fix-note');
+      const fixTipEl = document.getElementById('fix-tip');
+
+      fixBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const data = pitchFixes[btn.dataset.fix];
+          if (!data) return;
+          fixBtns.forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          fixOrigEl.textContent = data.original;
+          fixNatEl.textContent = data.natural;
+          fixNoteEl.textContent = data.note;
+          fixTipEl.textContent = data.tip;
+        });
+      });
+
+      /* ----------------------------------------
+         4. Bento 3 — Bloc quotidien 5 à 25 min
+         ---------------------------------------- */
+      const durMap = {
+        5: { shadow: 3, pitch: 2, note: 'Format express pour garder le réflexe même les jours chargés.' },
+        10: { shadow: 6, pitch: 4, note: 'Court et régulier : parfait pour s’échauffer sans pression.' },
+        15: { shadow: 9, pitch: 6, note: 'Rythme équilibré : idéal pour délier la langue et ancrer les liaisons.' },
+        20: { shadow: 13, pitch: 7, note: 'Progression rapide avec plus de temps d’imitation orale.' },
+        25: { shadow: 16, pitch: 9, note: 'Immersion complète pour gagner vite en aisance.' }
+      };
+
+      const durPills = document.querySelectorAll('.dur-pill');
+      const segShadow = document.getElementById('seg-shadow');
+      const segPitch = document.getElementById('seg-pitch');
+      const labelShadow = document.getElementById('label-shadow');
+      const labelPitch = document.getElementById('label-pitch');
+      const durSummary = document.getElementById('dur-summary');
+
+      durPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          durPills.forEach((p) => p.classList.remove('is-active'));
+          pill.classList.add('is-active');
+          const total = Number(pill.dataset.dur);
+          const split = durMap[total];
+          const pct = Math.round((split.shadow / total) * 100);
+          segShadow.style.width = `${pct}%`;
+          segPitch.style.width = `${100 - pct}%`;
+          labelShadow.textContent = `${split.shadow} min`;
+          labelPitch.textContent = `${split.pitch} min`;
+          durSummary.textContent = split.note;
+        });
+      });
+
+      /* ----------------------------------------
+         5. Bento 4 — Réflexes naturels 3 colonnes
+         ---------------------------------------- */
+      const reflexData = {
+        traduction: [
+          ['Actually (= actuellement)', 'Currently', 'Right now'],
+          ['I’m agree', 'I agree', 'Fair enough'],
+          ['I’m waiting since 20 min', 'I’ve waited for 20 min', 'Been waiting 20 min']
+        ],
+        travail: [
+          ['I want to ask a question', 'Quick question', 'Got a second?'],
+          ['I don’t understand', 'I didn’t catch that', 'Could you rephrase?'],
+          ['I’m very busy', 'I’m snowed under', 'My plate is full']
+        ],
+        quotidien: [
+          ['Wait', 'Hang on', 'Just a sec'],
+          ['I’m very tired', 'I’m exhausted', 'I’m wiped out'],
+          ['It’s not a problem', 'No worries', 'You’re all good']
+        ]
+      };
+
+      const reflexTabs = document.querySelectorAll('.reflex-tab');
+      const reflexRows = document.getElementById('reflex-rows');
+
+      function renderReflex(key) {
+        const rows = reflexData[key] || [];
+        reflexRows.innerHTML = rows
+          .map(
+            (r) => `
+              <div class="grid grid-cols-3 gap-2 text-center text-[12px] sm:text-[13px] items-center rounded-xl bg-canvas border border-lilacBorder py-2.5 px-2">
+                <span class="text-muted">${r[0]}</span>
+                <span class="font-semibold text-royal-deep">${r[1]}</span>
+                <span class="font-bold text-emerald-700">${r[2]}</span>
+              </div>`
+          )
+          .join('');
+      }
+
+      reflexTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          reflexTabs.forEach((t) => {
+            t.classList.remove('is-active');
+            t.classList.add('bg-lilac', 'text-muted');
+          });
+          tab.classList.add('is-active');
+          tab.classList.remove('bg-lilac', 'text-muted');
+          renderReflex(tab.dataset.tab);
+        });
+      });
+      renderReflex('traduction');
+
+      /* ----------------------------------------
+         6. FAQ Accordion
+         ---------------------------------------- */
+      const faqRows = document.querySelectorAll('.faq-row');
+      faqRows.forEach((row) => {
+        const btn = row.querySelector('.faq-btn');
+        btn.addEventListener('click', () => {
+          const isOpen = row.dataset.open === 'true';
+          faqRows.forEach((other) => {
+            other.dataset.open = 'false';
+            other.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            row.dataset.open = 'true';
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
